@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - 课程管理{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>{{ title }}</h1>
+    <form method="post" action="{{ action }}" novalidate>
+        <div class="form-group">
+            <label for="name">课程名称</label>
+            <input id="name" name="name" type="text" value="{{ course["name"] }}" maxlength="100" required>
+            {% if errors.get("name") %}<p class="field-error">{{ errors["name"] }}</p>{% endif %}
+        </div>
+        <div class="form-group">
+            <label for="teacher">授课教师</label>
+            <input id="teacher" name="teacher" type="text" value="{{ course["teacher"] }}" maxlength="50" required>
+            {% if errors.get("teacher") %}<p class="field-error">{{ errors["teacher"] }}</p>{% endif %}
+        </div>
+        <div class="form-group">
+            <label for="credits">学分</label>
+            <input id="credits" name="credits" type="number" value="{{ course["credits"] }}" min="0" step="any" required>
+            {% if errors.get("credits") %}<p class="field-error">{{ errors["credits"] }}</p>{% endif %}
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">保存</button>
+            <a class="button button-secondary" href="/courses">返回列表</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

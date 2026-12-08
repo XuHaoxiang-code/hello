@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}删除课程 - 课程管理{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>删除课程</h1>
+    <p>确认删除课程“{{ course["name"] }}”吗？此操作无法撤销。</p>
+    <dl>
+        <dt>授课教师</dt>
+        <dd>{{ course["teacher"] }}</dd>
+        <dt>学分</dt>
+        <dd>{{ course["credits"] }}</dd>
+    </dl>
+    <form method="post" action="/courses/{{ course["id"] }}/delete">
+        <div class="form-actions">
+            <button class="button button-danger" type="submit">确认删除</button>
+            <a class="button button-secondary" href="/courses">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
