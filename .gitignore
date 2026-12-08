@@ -8,3 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local databases
+courses.db
+courses.db-journal
+courses.db-shm
+courses.db-wal
+
+# Test caches
+.pytest_cache/
