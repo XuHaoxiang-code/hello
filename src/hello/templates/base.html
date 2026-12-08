@@ -9,6 +9,17 @@
 <body>
     <header class="site-header">
         <a class="brand" href="/courses">课程管理</a>
+        <nav class="auth-nav" aria-label="用户导航">
+            {% if current_user %}
+            <span class="user-name">欢迎，{{ current_user["username"] }}</span>
+            <form class="logout-form" method="post" action="/logout">
+                <button class="nav-button" type="submit">退出</button>
+            </form>
+            {% else %}
+            <a href="/login">登录</a>
+            <a href="/register">注册</a>
+            {% endif %}
+        </nav>
     </header>
     <main class="container">
         {% block content %}{% endblock %}

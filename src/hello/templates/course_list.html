@@ -5,38 +5,61 @@
 {% block content %}
 <div class="page-heading">
     <h1>课程列表</h1>
-    <a class="button" href="/courses/new">新建课程</a>
+    {% if current_user %}<a class="button" href="/courses/new">新建课程</a>{% endif %}
 </div>
 
+<form class="search-form" method="get" action="/courses" role="search">
+    <label class="sr-only" for="q">搜索课程</label>
+    <input id="q" name="q" type="search" value="{{ keyword }}" placeholder="搜索课程名称、教师或备注">
+    <button class="button" type="submit">搜索</button>
+    {% if keyword %}<a class="button button-secondary" href="/courses">清除搜索</a>{% endif %}
+</form>
+
 {% if courses %}
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>课程名称</th>
-            <th>授课教师</th>
-            <th>学分</th>
-            <th>操作</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for course in courses %}
-        <tr>
-            <td>{{ course["id"] }}</td>
-            <td>{{ course["name"] }}</td>
-            <td>{{ course["teacher"] }}</td>
-            <td>{{ course["credits"] }}</td>
-            <td class="actions">
-                <a href="/courses/{{ course["id"] }}/edit">编辑</a>
-                <a class="danger-link" href="/courses/{{ course["id"] }}/delete">删除</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>课程名称</th>
+                <th>授课教师</th>
+                <th>学分</th>
+                <th>学时</th>
+                <th>备注</th>
+                <th>创建时间</th>
+                {% if current_user %}<th>操作</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course["id"] }}</td>
+                <td>{{ course["name"] }}</td>
+                <td>{{ course["teacher"] }}</td>
+                <td>{{ course["credits"] }}</td>
+                <td>{{ course["hours"] if course["hours"] is not none else "-" }}</td>
+                <td class="remark">{{ course["remark"] or "-" }}</td>
+                <td>{{ course["created_at"] or "-" }}</td>
+                {% if current_user %}
+                <td class="actions">
+                    <a href="/courses/{{ course["id"] }}/edit">编辑</a>
+                    <a class="danger-link" href="/courses/{{ course["id"] }}/delete">删除</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% else %}
 <div class="empty-state">
+    {% if keyword %}
+    <p>未找到匹配“{{ keyword }}”的课程。</p>
+    {% elif current_user %}
     <p>暂无课程，请点击“新建课程”添加。</p>
+    {% else %}
+    <p>暂无课程。</p>
+    {% endif %}
 </div>
 {% endif %}
 {% endblock %}

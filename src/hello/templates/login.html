@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}用户登录 - 课程管理{% endblock %}
+
+{% block content %}
+<div class="form-card auth-card">
+    <h1>用户登录</h1>
+    {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
+    {% if errors.get("login") %}<p class="field-error">{{ errors["login"] }}</p>{% endif %}
+    <form method="post" action="/login" novalidate>
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input id="username" name="username" type="text" value="{{ username }}" maxlength="30" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">登录</button>
+            <a class="button button-secondary" href="/courses">返回列表</a>
+        </div>
+    </form>
+    <p class="auth-switch">还没有账号？<a href="/register">立即注册</a></p>
+</div>
+{% endblock %}

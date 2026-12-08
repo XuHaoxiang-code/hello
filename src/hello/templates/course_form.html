@@ -21,6 +21,16 @@
             <input id="credits" name="credits" type="number" value="{{ course["credits"] }}" min="0" step="any" required>
             {% if errors.get("credits") %}<p class="field-error">{{ errors["credits"] }}</p>{% endif %}
         </div>
+        <div class="form-group">
+            <label for="hours">学时</label>
+            <input id="hours" name="hours" type="number" value="{{ course["hours"] if course["hours"] is not none else "" }}" min="1" step="1" required>
+            {% if errors.get("hours") %}<p class="field-error">{{ errors["hours"] }}</p>{% endif %}
+        </div>
+        <div class="form-group">
+            <label for="remark">备注（可选）</label>
+            <textarea id="remark" name="remark" rows="4">{{ course["remark"] }}</textarea>
+            {% if errors.get("remark") %}<p class="field-error">{{ errors["remark"] }}</p>{% endif %}
+        </div>
         <div class="form-actions">
             <button class="button" type="submit">保存</button>
             <a class="button button-secondary" href="/courses">返回列表</a>
