@@ -1,0 +1,17 @@
+[project]
+name = "hello"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "XuHaoxiang", email = "12214546+xu-haoxiangone@user.noreply.gitee.com" }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hello = "hello:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
